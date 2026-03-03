@@ -3,6 +3,7 @@ var btnInclude = document.querySelector("#btnIncluir")
 var txtParent = document.querySelector("#txtPai")
 var bodyTable = document.querySelector("#tabelaCorpo")
 var btnRecord = document.querySelector("#btnGravar")
+var btnRead = document.querySelector("#btnLer")
 
 var json = {
     "pessoas": []
@@ -37,6 +38,36 @@ btnRecord.addEventListener('click', function () {
         .then(data => console.log(data))
         .catch(error => console.error('Error:', error))
 })
+
+btnRead.addEventListener('click', function () {
+    fetch('/ler', {
+        method: 'GET'
+    })
+    .then(response => response.json())
+    .then(data => {
+        const group = {};
+
+        data.pessoas.forEach(item => {
+            if (!group[item.nome]) {
+                group[item.nome] = {
+                    nome: item.nome,
+                    filhos: []
+                };
+            }
+            if (item.filho) {
+                group[item.nome].filhos.push(item.filho);
+            }
+        });
+
+        json.pessoas = Object.values(group);
+
+        txtJson.textContent = JSON.stringify(json, null, 10);
+        renderTable();
+
+        console.log("Dados processados para a tabela:", json);
+    })
+    .catch(error => console.error('Erro ao ler dados:', error));
+});
 
 function renderTable() {
     let finalHtml = ""

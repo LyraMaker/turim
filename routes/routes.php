@@ -38,8 +38,12 @@ $router->get('/ler', function () use ($pdo) {
    $pessoaDAO = new PessoaDAO($pdo);
 
    $data =  $pessoaDAO->all();
+   $response = [
+      "pessoas" => $data
+   ];
 
-   return json_encode($data);
+   header('Content-Type: application/json');
+   echo json_encode($response);
 });
 
 $router->dispatch();
