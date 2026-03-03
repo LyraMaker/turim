@@ -53,61 +53,26 @@ require __DIR__ . "/header.php"; ?>
                             <th class="has-text-centered" style="width: 120px;">Ações</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>Categoria Pai</strong></td>
-                            <td class="has-text-centered">
-                                <button class="button is-danger is-small is-outlined">
-                                    <span class="icon is-small"><i class="fi-xnsuxm-trash-bin"></i></span>
-                                    <span>Remover</span>
-                                </button>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td colspan="2" style="padding: 0; border-top: none;">
-                                <table class="table is-fullwidth is-narrow" style="margin-bottom: 0; background-color: #fafafa;">
-                                    <tbody>
-                                        <tr>
-                                            <td class="pl-4">
-                                               Nome do filho 01
-                                            </td>
-                                            <td class="has-text-centered" style="width: 120px; border-left: 1px solid #dbdbdb;">
-                                                <button class="button is-danger is-small is-inverted">
-                                                    <span class="icon is-small"><i class="fi-xnsuxm-trash-bin"></i></span>
-                                                </button>
-                                            </td>
-                                        </tr>
-                                    
-                                    </tbody>
-                                </table>
-                            </td>
-                        </tr>
+                    <tbody id="tabelaCorpo">
                     </tbody>
                 </table>
-                <div class="has-text-centered">
-                    <a class="button is-primary">
-                        <span class="icon">
-                            <i class="fi-xwsuxm-plus-solid"></i>
-                        </span>
-                        <span>Adicionar filho</span>
-                    </a>
-                </div>
             </div>
         </div>
+   
+        
 
-        <div class="column">
-            <div class="field">
-                <label class="label">Observações</label>
-                <div class="control">
-                    <textarea
-                        class="textarea"
-                        rows="10" id="txtJson"></textarea>
-                </div>
+    <div class="column">
+        <div class="field">
+            <label class="label">Observações</label>
+            <div class="control">
+                <textarea
+                    class="textarea"
+                    rows="10" id="txtJson"></textarea>
             </div>
         </div>
-
     </div>
+
+</div>
 </div>
 <?php
 require __DIR__ . "/footer.php"; ?>

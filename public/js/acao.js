@@ -1,20 +1,116 @@
 var txtJson = document.querySelector("#txtJson")
 var btnInclude = document.querySelector("#btnIncluir")
 var txtFather = document.querySelector("#txtPai")
+var bodyTable = document.querySelector("#tabelaCorpo")
 
 var json = {
     "pessoas": []
 }
 
-txtJson.textContent = JSON.stringify(json,null,10)
+txtJson.textContent = JSON.stringify(json, null, 10)
 
-btnInclude.addEventListener('click',function(){
+btnInclude.addEventListener('click', function () {
+    if (txtFather.value == -"") return
 
     let newData = {
         "nome": `${txtFather.value}`,
-        "filhos": [] 
+        "filhos": []
     }
 
     json.pessoas.push(newData)
-    txtJson.textContent = JSON.stringify(json,null,10)
+    txtJson.textContent = JSON.stringify(json, null, 10)
+    txtFather.value = ""
+
+    renderTable()
 })
+
+function renderTable() {
+    let finalHtml = ""
+
+    json.pessoas.forEach((pessoa, index) => {
+        let childHtml = ""
+
+        if (pessoa.filhos && pessoa.filhos.length > 0) {
+            pessoa.filhos.forEach((filho, childIndex) => {
+                childHtml += `
+                <tr>
+                    <td class="pl-4">
+                        ${filho}
+                    </td>
+                    <td class="has-text-centered">
+                       <button class="button is-danger is-small" onclick="removeChildList(${index},${childIndex})">
+                            <span class="icon is-small"><i class="fi-xnsuxl-trash-bin"></i></span>
+                        </button>
+                    </td>
+                </tr>`
+            })
+        } else {
+            childHtml = `<tr><td colspan="2" class="pl-5 is-size-7 has-text-grey">Nenhum filho cadastrado</td></tr>`
+        }
+
+        finalHtml += `
+        <tr class="has-background-white-bis">
+            <td><strong>${pessoa.nome}</strong></td>
+            <td class="has-text-centered">
+                <button class="button is-danger is-small" onclick="removeItem(${index})">
+                    <span class="icon is-small"><i class="fi-xnsuxm-trash-bin"></i></span>
+                    <span>Remover</span>
+                </button>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="p-0">
+                <table class="table is-fullwidth is-narrow">
+                    <tbody>
+                        ${childHtml}
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+        <div class="is-flex p-2 is-justify-content-center">
+            <button class="button is-info is-small" onclick="addChildList(${index})">
+                    <span class="icon is-small"><i class="fi-xwsuxm-plus-solid"></i></span>
+                    <span>Adicionar filho</span>
+            </button>
+        </div>`
+    })
+
+    bodyTable.innerHTML = finalHtml
+
+
+    window.friconix_update()
+
+    txtJson.style.height = 'auto'
+    txtJson.style.height = txtJson.scrollHeight + 'px'
+
+}
+
+function removeItem(index) {
+    json.pessoas.splice(index, 1)
+    txtJson.textContent = JSON.stringify(json, null, 4)
+    renderTable()
+}
+
+function addChildList(index) {
+    const nomeFilho = prompt("Digite o nome do filho para " + json.pessoas[index].nome)
+
+    if (nomeFilho && nomeFilho.trim() !== "") {
+        json.pessoas[index].filhos.push(nomeFilho.trim())
+
+        txtJson.textContent = JSON.stringify(json, null, 10)
+
+        renderTable()
+
+        txtJson.style.height = 'auto'
+        txtJson.style.height = txtJson.scrollHeight + 'px'
+    }
+}
+
+function removeChildList(parentIndex, childIndex) {
+    json.pessoas[parentIndex].filhos.splice(childIndex, 1)
+
+    txtJson.textContent = JSON.stringify(json, null, 10)
+
+    renderTable()
+
+}
