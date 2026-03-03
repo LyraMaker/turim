@@ -25,7 +25,7 @@ Antes de começar, você precisará ter instalado em sua máquina:
 
 1.  **Clone o repositório:**
     ```bash
-    git clone [https://github.com/LyraMaker/turim.git](https://github.com/LyraMaker/turim.git)
+    git clone https://github.com/LyraMaker/turim.git
     cd turim
     ```
 
