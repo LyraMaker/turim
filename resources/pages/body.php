@@ -30,17 +30,17 @@ require __DIR__ . "/header.php"; ?>
             <div class="field">
                 <label class="label">Nome</label>
                 <div class="control">
-                    <input class="input" type="text" placeholder="Nome do item">
+                    <input class="input" type="text" placeholder="Digite o nome do pai" id="txtPai">
                 </div>
             </div>
 
             <div class="field">
-                <a class="button is-warning">
+                <button class="button is-warning" id="btnIncluir">
                     <span class="icon">
                         <i class="fi-xnluxm-square-checkbox-checked"></i>
                     </span>
                     <span>Incluir</span>
-                </a>
+                </button>
             </div>
 
 
@@ -49,7 +49,7 @@ require __DIR__ . "/header.php"; ?>
                 <table class="table is-bordered is-striped is-hoverable is-fullwidth is-narrow">
                     <thead>
                         <tr class="has-background-light">
-                            <th>Listagem de pais e filhos/th>
+                            <th>Listagem de pais e filhos</th>
                             <th class="has-text-centered" style="width: 120px;">Ações</th>
                         </tr>
                     </thead>
@@ -102,7 +102,7 @@ require __DIR__ . "/header.php"; ?>
                 <div class="control">
                     <textarea
                         class="textarea"
-                        rows="10"></textarea>
+                        rows="10" id="txtJson"></textarea>
                 </div>
             </div>
         </div>
