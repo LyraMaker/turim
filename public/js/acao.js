@@ -1,7 +1,8 @@
 var txtJson = document.querySelector("#txtJson")
 var btnInclude = document.querySelector("#btnIncluir")
-var txtFather = document.querySelector("#txtPai")
+var txtParent = document.querySelector("#txtPai")
 var bodyTable = document.querySelector("#tabelaCorpo")
+var btnRecord = document.querySelector("#btnGravar")
 
 var json = {
     "pessoas": []
@@ -10,18 +11,30 @@ var json = {
 txtJson.textContent = JSON.stringify(json, null, 10)
 
 btnInclude.addEventListener('click', function () {
-    if (txtFather.value == -"") return
+    if (txtParent.value == -"") return
 
     let newData = {
-        "nome": `${txtFather.value}`,
+        "nome": `${txtParent.value}`,
         "filhos": []
     }
 
     json.pessoas.push(newData)
     txtJson.textContent = JSON.stringify(json, null, 10)
-    txtFather.value = ""
+    txtParent.value = ""
 
     renderTable()
+})
+
+btnRecord.addEventListener('click', function () {
+    fetch('/gravar', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(json)
+    })
+        .then(response => response.json())
+        .catch(error => console.error('Error:', error))
 })
 
 function renderTable() {

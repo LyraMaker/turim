@@ -4,13 +4,13 @@ require __DIR__ . "/header.php"; ?>
 <div class="is-flex has-background-info p-4 is-align-items-center is-justify-content-space-between">
     <div>
         <div class="buttons">
-            <a class="button is-warning">
+            <a class="button is-warning" id="btnGravar">
                 <span class="icon">
                     <i class="fi-xnsuxm-hard-floppy"></i>
                 </span>
                 <span>Gravar</span>
             </a>
-            <a class="button is-success">
+            <a class="button is-success" id="btnLer">
                 <span class="icon">
                     <i class="fi-xwluxm-eye-wide"></i>
                 </span>
