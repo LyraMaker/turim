@@ -58,21 +58,22 @@ require __DIR__ . "/header.php"; ?>
                 </table>
             </div>
         </div>
-   
-        
 
-    <div class="column">
-        <div class="field">
-            <label class="label">Observações</label>
-            <div class="control">
-                <textarea
-                    class="textarea"
-                    rows="10" id="txtJson"></textarea>
+
+
+        <div class="column">
+            <div class="field">
+                <label class="label">Observações</label>
+                <div class="control">
+                    <textarea
+                        class="textarea"
+                        rows="10" id="txtJson"></textarea>
+                </div>
             </div>
         </div>
-    </div>
 
-</div>
+    </div>
+    
 </div>
 <?php
 require __DIR__ . "/footer.php"; ?>

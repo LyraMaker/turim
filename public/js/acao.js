@@ -34,6 +34,7 @@ btnRecord.addEventListener('click', function () {
         body: JSON.stringify(json)
     })
         .then(response => response.json())
+        .then(data => console.log(data))
         .catch(error => console.error('Error:', error))
 })
 

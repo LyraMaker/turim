@@ -34,5 +34,12 @@ $router->post('/gravar', function () use ($pdo) {
    echo json_encode(['status' => 'sucesso', 'mensagem' => 'Todos gravados com sucesso']);
 });
 
+$router->get('/ler', function () use ($pdo) {
+   $pessoaDAO = new PessoaDAO($pdo);
+
+   $data =  $pessoaDAO->all();
+
+   return json_encode($data);
+});
 
 $router->dispatch();
